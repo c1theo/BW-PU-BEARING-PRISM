@@ -1,0 +1,689 @@
+{
+  "benchmark": "Official Paderborn University KAt-DataCenter Real-Damage Bearing Fault Diagnosis (Lessmeier et al., PHME 2016: 15 Real-Damage Bearings x 4 Operating Conditions = 60 Verbatim 64 kHz .mat Recordings)",
+  "protocol": {
+    "n_raw_files": 60,
+    "n_bearings": 15,
+    "n_conditions": 4,
+    "n_classes": 3,
+    "total_windows": 1800,
+    "total_2protocol_evals_per_model": 3600,
+    "n_op22b_features": 217,
+    "n_scale_invariant_shape_dims": 245,
+    "n_universal_kinematic_dims": 113,
+    "n_raw_features": 66,
+    "cond_names": [
+      "N09_M07_F10",
+      "N15_M01_F10",
+      "N15_M07_F04",
+      "N15_M07_F10"
+    ],
+    "bearing_names": [
+      "K001",
+      "K002",
+      "K003",
+      "K004",
+      "K005",
+      "KA04",
+      "KA15",
+      "KA16",
+      "KA22",
+      "KA30",
+      "KI04",
+      "KI14",
+      "KI16",
+      "KI18",
+      "KI21"
+    ],
+    "device": "cuda",
+    "runtime_seconds": 711.7619798183441
+  },
+  "protocol_a_loco": {
+    "info": {
+      "n_folds": 4,
+      "n_evals": 1800
+    },
+    "models": {
+      "bw_pu_bearing_prism": {
+        "macro_f1": 0.936565883435915,
+        "accuracy": 0.9372222222222222,
+        "log_loss": 0.23738353966708606,
+        "ece": 0.018845770860629635,
+        "display": "BW-PU-BEARING-PRISM",
+        "per_fold_mf1": [
+          0.8166120095892193,
+          0.9955553580159119,
+          0.9395100312531506,
+          0.9955555555555554
+        ],
+        "lac90": {
+          "coverage": 0.9444444444444444,
+          "worst_class_coverage": 0.885,
+          "avg_set_size": 1.0116666666666667,
+          "singleton_rate": 0.9883333333333334,
+          "singleton_acc": 0.9442369433544266
+        },
+        "lac95": {
+          "coverage": 0.9461111111111111,
+          "worst_class_coverage": 0.8899999999999999,
+          "avg_set_size": 1.0611111111111111,
+          "singleton_rate": 0.9388888888888889,
+          "singleton_acc": 0.9452750220563627
+        }
+      },
+      "abl_no_order_phys": {
+        "macro_f1": 0.9464497007891636,
+        "accuracy": 0.9466666666666667,
+        "log_loss": 0.14391900124681747,
+        "ece": 0.009458648237487462,
+        "display": "Ablation (No-OrderPhysics)",
+        "per_fold_mf1": [
+          0.8983769723539868,
+          0.9777767900795591,
+          0.9221521591654711,
+          0.9866613311991462
+        ],
+        "lac90": {
+          "coverage": 0.9494444444444445,
+          "worst_class_coverage": 0.8933333333333333,
+          "avg_set_size": 1.0066666666666666,
+          "singleton_rate": 0.9933333333333334,
+          "singleton_acc": 0.9493531202435312
+        },
+        "lac95": {
+          "coverage": 0.9577777777777778,
+          "worst_class_coverage": 0.9183333333333333,
+          "avg_set_size": 1.0377777777777777,
+          "singleton_rate": 0.9622222222222222,
+          "singleton_acc": 0.957217362906413
+        }
+      },
+      "abl_no_mcsa": {
+        "macro_f1": 0.9370956937324658,
+        "accuracy": 0.9377777777777778,
+        "log_loss": 0.2465944762626478,
+        "ece": 0.02217686034598147,
+        "display": "Ablation (No-MCSA-Current)",
+        "per_fold_mf1": [
+          0.8251681515223582,
+          0.9955553580159119,
+          0.9326599326599326,
+          0.9955555308639231
+        ],
+        "lac90": {
+          "coverage": 0.9466666666666667,
+          "worst_class_coverage": 0.8866666666666667,
+          "avg_set_size": 1.0166666666666666,
+          "singleton_rate": 0.9833333333333334,
+          "singleton_acc": 0.9463087126145175
+        },
+        "lac95": {
+          "coverage": 0.9516666666666668,
+          "worst_class_coverage": 0.9016666666666666,
+          "avg_set_size": 1.0777777777777777,
+          "singleton_rate": 0.9222222222222223,
+          "singleton_acc": 0.9511179888691851
+        }
+      },
+      "abl_tabular_only": {
+        "macro_f1": 0.9347610221954902,
+        "accuracy": 0.9355555555555556,
+        "log_loss": 0.2814800837870846,
+        "ece": 0.02503240200705126,
+        "display": "Ablation (Tabular-Only)",
+        "per_fold_mf1": [
+          0.8181925490796543,
+          0.9955555555555554,
+          0.9280704909188996,
+          0.9977777530861455
+        ],
+        "lac90": {
+          "coverage": 0.9394444444444445,
+          "worst_class_coverage": 0.87,
+          "avg_set_size": 1.0277777777777777,
+          "singleton_rate": 0.9722222222222222,
+          "singleton_acc": 0.9386536155311089
+        },
+        "lac95": {
+          "coverage": 0.9461111111111111,
+          "worst_class_coverage": 0.8916666666666666,
+          "avg_set_size": 1.1183333333333332,
+          "singleton_rate": 0.8816666666666667,
+          "singleton_acc": 0.9448999976024899
+        }
+      },
+      "order_se_resnet": {
+        "macro_f1": 0.8719001786662802,
+        "accuracy": 0.8727777777777778,
+        "log_loss": 0.3344726441723961,
+        "ece": 0.01857431651367796,
+        "display": "OrderEnvelope-SE-ResNet",
+        "per_fold_mf1": [
+          0.6892801514785379,
+          0.9313511430297235,
+          0.8946014089729329,
+          0.9688305805902221
+        ]
+      },
+      "vanilla_cnn": {
+        "macro_f1": 0.8177857082961472,
+        "accuracy": 0.8183333333333334,
+        "log_loss": 0.4755991194210224,
+        "ece": 0.05893841177595091,
+        "display": "Vanilla-1D-CNN",
+        "per_fold_mf1": [
+          0.6653139560771592,
+          0.9136350845292984,
+          0.7919081172101158,
+          0.8937744798415265
+        ]
+      },
+      "lgb_raw": {
+        "macro_f1": 0.881036846714014,
+        "accuracy": 0.8805555555555555,
+        "log_loss": 0.2962087127155964,
+        "ece": 0.025487869933753515,
+        "display": "LightGBM-Raw",
+        "per_fold_mf1": [
+          0.7761065619798232,
+          0.9466453247965853,
+          0.8262458959054958,
+          0.9755487635454293
+        ]
+      },
+      "cb_raw": {
+        "macro_f1": 0.8933374787923758,
+        "accuracy": 0.8938888888888888,
+        "log_loss": 0.4067098366320584,
+        "ece": 0.16967077414937956,
+        "display": "CatBoost-Raw",
+        "per_fold_mf1": [
+          0.8349849489863875,
+          0.9287336866954702,
+          0.8584889767405294,
+          0.9508928571428571
+        ]
+      },
+      "xgb_raw": {
+        "macro_f1": 0.8901754474431908,
+        "accuracy": 0.8905555555555555,
+        "log_loss": 0.29385848107364443,
+        "ece": 0.053503623221788255,
+        "display": "XGBoost-Raw",
+        "per_fold_mf1": [
+          0.8160393435041547,
+          0.9176230922510046,
+          0.850109011627907,
+          0.975542239663817
+        ]
+      }
+    }
+  },
+  "protocol_b_lobo": {
+    "info": {
+      "n_folds": 5,
+      "n_evals": 1800
+    },
+    "models": {
+      "bw_pu_bearing_prism": {
+        "macro_f1": 0.6004810865821494,
+        "accuracy": 0.5955555555555555,
+        "log_loss": 0.9091116320464083,
+        "ece": 0.07829050073448128,
+        "display": "BW-PU-BEARING-PRISM",
+        "per_fold_mf1": [
+          0.5359595350551033,
+          0.40476088222889545,
+          0.8341788032509682,
+          0.6707944584201092,
+          0.3089398418350895
+        ],
+        "lac90": {
+          "coverage": 0.8355555555555554,
+          "worst_class_coverage": 0.5183333333333333,
+          "avg_set_size": 1.7677777777777777,
+          "singleton_rate": 0.3827777777777778,
+          "singleton_acc": 0.703067832274637
+        },
+        "lac95": {
+          "coverage": 0.8527777777777776,
+          "worst_class_coverage": 0.5633333333333332,
+          "avg_set_size": 1.8827777777777779,
+          "singleton_rate": 0.33277777777777773,
+          "singleton_acc": 0.7249632645945407
+        }
+      },
+      "abl_no_order_phys": {
+        "macro_f1": 0.5732742855661024,
+        "accuracy": 0.5605555555555556,
+        "log_loss": 1.0987099039446977,
+        "ece": 0.10958888918755093,
+        "display": "Ablation (No-OrderPhysics)",
+        "per_fold_mf1": [
+          0.42133665095353706,
+          0.2891402714932127,
+          0.6359748984228453,
+          0.8704453441295547,
+          0.4096398770311813
+        ],
+        "lac90": {
+          "coverage": 0.7794444444444444,
+          "worst_class_coverage": 0.45,
+          "avg_set_size": 1.6511111111111112,
+          "singleton_rate": 0.3655555555555556,
+          "singleton_acc": 0.534934719429007
+        },
+        "lac95": {
+          "coverage": 0.8066666666666666,
+          "worst_class_coverage": 0.4866666666666667,
+          "avg_set_size": 1.8133333333333332,
+          "singleton_rate": 0.23277777777777775,
+          "singleton_acc": 0.4997161514168072
+        }
+      },
+      "abl_no_mcsa": {
+        "macro_f1": 0.6205673363621441,
+        "accuracy": 0.6183333333333333,
+        "log_loss": 0.8697980186647774,
+        "ece": 0.05544164606505542,
+        "display": "Ablation (No-MCSA-Current)",
+        "per_fold_mf1": [
+          0.5339265850945495,
+          0.3938640845716382,
+          0.8553240740740741,
+          0.7107515265358261,
+          0.38845598845598844
+        ],
+        "lac90": {
+          "coverage": 0.8394444444444445,
+          "worst_class_coverage": 0.5333333333333334,
+          "avg_set_size": 1.758888888888889,
+          "singleton_rate": 0.38500000000000006,
+          "singleton_acc": 0.740209272754396
+        },
+        "lac95": {
+          "coverage": 0.86,
+          "worst_class_coverage": 0.5816666666666667,
+          "avg_set_size": 1.8972222222222221,
+          "singleton_rate": 0.3227777777777777,
+          "singleton_acc": 0.71393404718076
+        }
+      },
+      "abl_tabular_only": {
+        "macro_f1": 0.6102469851508774,
+        "accuracy": 0.6016666666666667,
+        "log_loss": 0.9693546983851908,
+        "ece": 0.07807776293673316,
+        "display": "Ablation (Tabular-Only)",
+        "per_fold_mf1": [
+          0.5380200860832137,
+          0.33249649482383054,
+          0.7832179513353997,
+          0.8328356328356329,
+          0.3004011387163561
+        ],
+        "lac90": {
+          "coverage": 0.8394444444444444,
+          "worst_class_coverage": 0.5266666666666666,
+          "avg_set_size": 1.8538888888888891,
+          "singleton_rate": 0.33,
+          "singleton_acc": 0.7157171094853034
+        },
+        "lac95": {
+          "coverage": 0.8572222222222223,
+          "worst_class_coverage": 0.5733333333333334,
+          "avg_set_size": 1.9400000000000002,
+          "singleton_rate": 0.28388888888888886,
+          "singleton_acc": 0.7197026106184706
+        }
+      },
+      "order_se_resnet": {
+        "macro_f1": 0.652737764772785,
+        "accuracy": 0.6527777777777778,
+        "log_loss": 0.8947658932879785,
+        "ece": 0.16722867795553997,
+        "display": "OrderEnvelope-SE-ResNet",
+        "per_fold_mf1": [
+          0.7104162623086578,
+          0.49427609427609426,
+          0.9076260956279851,
+          0.5904951056887502,
+          0.44840880455761295
+        ]
+      },
+      "vanilla_cnn": {
+        "macro_f1": 0.6611759149284887,
+        "accuracy": 0.6633333333333333,
+        "log_loss": 1.1985579650818232,
+        "ece": 0.1864602628131667,
+        "display": "Vanilla-1D-CNN",
+        "per_fold_mf1": [
+          0.4096473975928558,
+          0.8375,
+          0.6071130568781801,
+          0.8354876615746182,
+          0.4927977663557332
+        ]
+      },
+      "lgb_raw": {
+        "macro_f1": 0.5215754176992112,
+        "accuracy": 0.5083333333333333,
+        "log_loss": 1.4363699340364686,
+        "ece": 0.30922016812528214,
+        "display": "LightGBM-Raw",
+        "per_fold_mf1": [
+          0.3893129770992367,
+          0.1847175190561862,
+          0.6826736238500944,
+          0.8098446985986648,
+          0.3688510710354754
+        ]
+      },
+      "cb_raw": {
+        "macro_f1": 0.5511669761927708,
+        "accuracy": 0.5433333333333333,
+        "log_loss": 1.1396619383096145,
+        "ece": 0.15471541537477615,
+        "display": "CatBoost-Raw",
+        "per_fold_mf1": [
+          0.47368421052631576,
+          0.21157631061012702,
+          0.5535452813933093,
+          0.8181490125504972,
+          0.42548766174919406
+        ]
+      },
+      "xgb_raw": {
+        "macro_f1": 0.5289314107216299,
+        "accuracy": 0.5155555555555555,
+        "log_loss": 1.265160560218482,
+        "ece": 0.2534324596995385,
+        "display": "XGBoost-Raw",
+        "per_fold_mf1": [
+          0.40298507462686567,
+          0.21305165488985553,
+          0.665197476449745,
+          0.7740880886925231,
+          0.4052586938083122
+        ]
+      }
+    }
+  },
+  "combined_2protocol": {
+    "models": {
+      "bw_pu_bearing_prism": {
+        "display": "BW-PU-BEARING-PRISM",
+        "loco_mf1": 0.936565883435915,
+        "lobo_mf1": 0.6004810865821494,
+        "combined_mf1": 0.7685234850090321,
+        "pooled_mf1": 0.7675356861407959,
+        "loco_ll": 0.23738353966708606,
+        "lobo_ll": 0.9091116320464083,
+        "combined_ll": 0.5732475858567472,
+        "loco_ece": 0.018845770860629635,
+        "lobo_ece": 0.07829050073448128,
+        "combined_ece": 0.04856813579755546,
+        "lobo_lac90": {
+          "coverage": 0.8355555555555554,
+          "worst_class_coverage": 0.5183333333333333,
+          "avg_set_size": 1.7677777777777777,
+          "singleton_rate": 0.3827777777777778,
+          "singleton_acc": 0.703067832274637
+        },
+        "lobo_lac95": {
+          "coverage": 0.8527777777777776,
+          "worst_class_coverage": 0.5633333333333332,
+          "avg_set_size": 1.8827777777777779,
+          "singleton_rate": 0.33277777777777773,
+          "singleton_acc": 0.7249632645945407
+        },
+        "loco_lac90": {
+          "coverage": 0.9444444444444444,
+          "worst_class_coverage": 0.885,
+          "avg_set_size": 1.0116666666666667,
+          "singleton_rate": 0.9883333333333334,
+          "singleton_acc": 0.9442369433544266
+        }
+      },
+      "abl_no_order_phys": {
+        "display": "Ablation (No-OrderPhysics)",
+        "loco_mf1": 0.9464497007891636,
+        "lobo_mf1": 0.5732742855661024,
+        "combined_mf1": 0.7598619931776329,
+        "pooled_mf1": 0.7570719402225686,
+        "loco_ll": 0.14391900124681747,
+        "lobo_ll": 1.0987099039446977,
+        "combined_ll": 0.6213144525957576,
+        "loco_ece": 0.009458648237487462,
+        "lobo_ece": 0.10958888918755093,
+        "combined_ece": 0.059523768712519194,
+        "lobo_lac90": {
+          "coverage": 0.7794444444444444,
+          "worst_class_coverage": 0.45,
+          "avg_set_size": 1.6511111111111112,
+          "singleton_rate": 0.3655555555555556,
+          "singleton_acc": 0.534934719429007
+        },
+        "lobo_lac95": {
+          "coverage": 0.8066666666666666,
+          "worst_class_coverage": 0.4866666666666667,
+          "avg_set_size": 1.8133333333333332,
+          "singleton_rate": 0.23277777777777775,
+          "singleton_acc": 0.4997161514168072
+        },
+        "loco_lac90": {
+          "coverage": 0.9494444444444445,
+          "worst_class_coverage": 0.8933333333333333,
+          "avg_set_size": 1.0066666666666666,
+          "singleton_rate": 0.9933333333333334,
+          "singleton_acc": 0.9493531202435312
+        }
+      },
+      "abl_no_mcsa": {
+        "display": "Ablation (No-MCSA-Current)",
+        "loco_mf1": 0.9370956937324658,
+        "lobo_mf1": 0.6205673363621441,
+        "combined_mf1": 0.778831515047305,
+        "pooled_mf1": 0.7783334714279255,
+        "loco_ll": 0.2465944762626478,
+        "lobo_ll": 0.8697980186647774,
+        "combined_ll": 0.5581962474637125,
+        "loco_ece": 0.02217686034598147,
+        "lobo_ece": 0.05544164606505542,
+        "combined_ece": 0.038809253205518444,
+        "lobo_lac90": {
+          "coverage": 0.8394444444444445,
+          "worst_class_coverage": 0.5333333333333334,
+          "avg_set_size": 1.758888888888889,
+          "singleton_rate": 0.38500000000000006,
+          "singleton_acc": 0.740209272754396
+        },
+        "lobo_lac95": {
+          "coverage": 0.86,
+          "worst_class_coverage": 0.5816666666666667,
+          "avg_set_size": 1.8972222222222221,
+          "singleton_rate": 0.3227777777777777,
+          "singleton_acc": 0.71393404718076
+        },
+        "loco_lac90": {
+          "coverage": 0.9466666666666667,
+          "worst_class_coverage": 0.8866666666666667,
+          "avg_set_size": 1.0166666666666666,
+          "singleton_rate": 0.9833333333333334,
+          "singleton_acc": 0.9463087126145175
+        }
+      },
+      "abl_tabular_only": {
+        "display": "Ablation (Tabular-Only)",
+        "loco_mf1": 0.9347610221954902,
+        "lobo_mf1": 0.6102469851508774,
+        "combined_mf1": 0.7725040036731838,
+        "pooled_mf1": 0.7702493942275318,
+        "loco_ll": 0.2814800837870846,
+        "lobo_ll": 0.9693546983851908,
+        "combined_ll": 0.6254173910861377,
+        "loco_ece": 0.02503240200705126,
+        "lobo_ece": 0.07807776293673316,
+        "combined_ece": 0.05155508247189221,
+        "lobo_lac90": {
+          "coverage": 0.8394444444444444,
+          "worst_class_coverage": 0.5266666666666666,
+          "avg_set_size": 1.8538888888888891,
+          "singleton_rate": 0.33,
+          "singleton_acc": 0.7157171094853034
+        },
+        "lobo_lac95": {
+          "coverage": 0.8572222222222223,
+          "worst_class_coverage": 0.5733333333333334,
+          "avg_set_size": 1.9400000000000002,
+          "singleton_rate": 0.28388888888888886,
+          "singleton_acc": 0.7197026106184706
+        },
+        "loco_lac90": {
+          "coverage": 0.9394444444444445,
+          "worst_class_coverage": 0.87,
+          "avg_set_size": 1.0277777777777777,
+          "singleton_rate": 0.9722222222222222,
+          "singleton_acc": 0.9386536155311089
+        }
+      },
+      "order_se_resnet": {
+        "display": "OrderEnvelope-SE-ResNet",
+        "loco_mf1": 0.8719001786662802,
+        "lobo_mf1": 0.652737764772785,
+        "combined_mf1": 0.7623189717195327,
+        "pooled_mf1": 0.7623612672970072,
+        "loco_ll": 0.3344726441723961,
+        "lobo_ll": 0.8947658932879785,
+        "combined_ll": 0.6146192687301872,
+        "loco_ece": 0.01857431651367796,
+        "lobo_ece": 0.16722867795553997,
+        "combined_ece": 0.09290149723460897,
+        "lobo_lac90": null,
+        "lobo_lac95": null,
+        "loco_lac90": null
+      },
+      "vanilla_cnn": {
+        "display": "Vanilla-1D-CNN",
+        "loco_mf1": 0.8177857082961472,
+        "lobo_mf1": 0.6611759149284887,
+        "combined_mf1": 0.7394808116123179,
+        "pooled_mf1": 0.7396642599908536,
+        "loco_ll": 0.4755991194210224,
+        "lobo_ll": 1.1985579650818232,
+        "combined_ll": 0.8370785422514229,
+        "loco_ece": 0.05893841177595091,
+        "lobo_ece": 0.1864602628131667,
+        "combined_ece": 0.1226993372945588,
+        "lobo_lac90": null,
+        "lobo_lac95": null,
+        "loco_lac90": null
+      },
+      "lgb_raw": {
+        "display": "LightGBM-Raw",
+        "loco_mf1": 0.881036846714014,
+        "lobo_mf1": 0.5215754176992112,
+        "combined_mf1": 0.7013061322066126,
+        "pooled_mf1": 0.6992866397235779,
+        "loco_ll": 0.2962087127155964,
+        "lobo_ll": 1.4363699340364686,
+        "combined_ll": 0.8662893233760325,
+        "loco_ece": 0.025487869933753515,
+        "lobo_ece": 0.30922016812528214,
+        "combined_ece": 0.16735401902951783,
+        "lobo_lac90": null,
+        "lobo_lac95": null,
+        "loco_lac90": null
+      },
+      "cb_raw": {
+        "display": "CatBoost-Raw",
+        "loco_mf1": 0.8933374787923758,
+        "lobo_mf1": 0.5511669761927708,
+        "combined_mf1": 0.7222522274925733,
+        "pooled_mf1": 0.7207487153986366,
+        "loco_ll": 0.4067098366320584,
+        "lobo_ll": 1.1396619383096145,
+        "combined_ll": 0.7731858874708364,
+        "loco_ece": 0.16967077414937956,
+        "lobo_ece": 0.15471541537477615,
+        "combined_ece": 0.16219309476207786,
+        "lobo_lac90": null,
+        "lobo_lac95": null,
+        "loco_lac90": null
+      },
+      "xgb_raw": {
+        "display": "XGBoost-Raw",
+        "loco_mf1": 0.8901754474431908,
+        "lobo_mf1": 0.5289314107216299,
+        "combined_mf1": 0.7095534290824104,
+        "pooled_mf1": 0.7067169353503789,
+        "loco_ll": 0.29385848107364443,
+        "lobo_ll": 1.265160560218482,
+        "combined_ll": 0.7795095206460633,
+        "loco_ece": 0.053503623221788255,
+        "lobo_ece": 0.2534324596995385,
+        "combined_ece": 0.15346804146066337,
+        "lobo_lac90": null,
+        "lobo_lac95": null,
+        "loco_lac90": null
+      }
+    },
+    "paired_wilcoxon_3600_nll": {
+      "abl_no_order_phys": {
+        "n": 3600,
+        "wins": 1657,
+        "ties": 0,
+        "losses": 1943,
+        "wilcoxon_p": 0.00023913821268418484
+      },
+      "abl_no_mcsa": {
+        "n": 3600,
+        "wins": 1922,
+        "ties": 0,
+        "losses": 1678,
+        "wilcoxon_p": 0.0544083889966795
+      },
+      "abl_tabular_only": {
+        "n": 3600,
+        "wins": 2566,
+        "ties": 0,
+        "losses": 1034,
+        "wilcoxon_p": 5.898871849683834e-99
+      },
+      "order_se_resnet": {
+        "n": 3600,
+        "wins": 2032,
+        "ties": 0,
+        "losses": 1568,
+        "wilcoxon_p": 0.008064114888219558
+      },
+      "vanilla_cnn": {
+        "n": 3600,
+        "wins": 2061,
+        "ties": 0,
+        "losses": 1539,
+        "wilcoxon_p": 1.441558071982398e-12
+      },
+      "lgb_raw": {
+        "n": 3600,
+        "wins": 2447,
+        "ties": 0,
+        "losses": 1153,
+        "wilcoxon_p": 2.0737754872401006e-81
+      },
+      "cb_raw": {
+        "n": 3600,
+        "wins": 2757,
+        "ties": 0,
+        "losses": 843,
+        "wilcoxon_p": 5.670321915185664e-129
+      },
+      "xgb_raw": {
+        "n": 3600,
+        "wins": 2531,
+        "ties": 0,
+        "losses": 1069,
+        "wilcoxon_p": 1.3157720877214198e-96
+      }
+    }
+  }
+}
